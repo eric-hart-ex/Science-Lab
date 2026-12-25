@@ -1,0 +1,158 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>日月食与月球轨道实验室 · Science-Lab</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1450px;background:radial-gradient(ellipse at 10% 0,#142948,transparent 58%),#060e1d;color:#eef6ff;font:15px/1.65 system-ui,"Microsoft Yahei",sans-serif;padding:2vw 3vw;font-variant-numeric:tabular-nums}a,b,strong{color:#7ee9d5}a{text-decoration:none}header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}h1,h2,p{margin:0}h1{font-size:clamp(23px,3vw,36px)}h2{font-size:19px}small,p,label,summary{color:#aec2da}small{font-size:13px}section,article{background:#0e1b30;border:1px solid #273c56;border-radius:18px;padding:18px;min-width:0;margin-top:14px}main{display:grid;grid-template-columns:1.75fr 1fr;gap:14px}button,input,select{font:inherit;color:inherit;background:#182c47;border:1px solid #344d6c;border-radius:9px;padding:7px 12px;cursor:pointer;accent-color:#72e4ce;color-scheme:dark;max-width:100%}button:hover,button:focus{border-color:#72e4ce}.on,#play{background:#72e4ce;color:#062535;font-weight:650}nav{justify-content:flex-start;gap:6px;margin:10px 0}input[type=range]{width:100%;margin:7px 0 11px;padding:0}canvas{width:100%;display:block;border-radius:12px;background:#060f20}#orbit{touch-action:none;cursor:grab}#lens{aspect-ratio:650/390;max-width:460px;height:auto;margin:12px auto}#event{color:#ffd191;font-size:23px}.tag{color:#ffc480}#reason{min-height:75px}#legend{margin:8px 0 14px}#legend span{font-size:13px}.form{display:grid;grid-template-columns:1fr 1fr;gap:6px 20px}.stat{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:15px 0}.stat b{font-size:26px;display:block}#year{display:grid;grid-template-columns:repeat(13,1fr);gap:5px;margin:14px 0}#year button{padding:7px 0;font-size:13px}#year .hit{background:#27514e;color:#a6f9e3;border-color:#51a796}.split{display:grid;grid-template-columns:1fr 1fr;gap:14px}#moon{width:96px;height:96px;border-radius:50%}#dates{max-height:160px;overflow:auto}#dates button{font-size:13px;text-align:left}details{margin-top:12px}summary{cursor:pointer}footer{margin:20px auto;color:#a3b6d2;font-size:13px}#actual{color:#ffcf90}.bar{height:9px;background:#31465a;border-radius:6px;overflow:hidden;margin:12px 0}.bar div{height:100%;background:#7ee9d5}#saros{margin:15px 0}#shade{margin-top:10px}@media(max-width:940px){main,.split{display:block}#year{grid-template-columns:repeat(6,1fr)}}@media(max-width:560px){body{padding:12px}section,article{padding:12px}.form{grid-template-columns:1fr}button{font-size:13px;padding:7px 9px}#year{grid-template-columns:repeat(5,1fr)}#reason{min-height:0}#orbit{height:auto}}
+</style></head><body>
+<header><div><a href="../index.html">← Science-Lab　/　日地月</a><h1>日月食与月球轨道实验室</h1></div><a href="#calendar">查真实月相 ↓</a></header>
+<p>满月时地球在中间，为什么月亮还亮着？先点「俯视」，再切到「侧视」，看月球有没有进入地影。</p>
+<main><article>
+<div class="row"><h2>01　空间关系</h2><nav id="views"><button data-v="90">俯视</button><button data-v="0">侧视</button><button data-v="28" class="on">斜视</button></nav></div>
+<canvas id="orbit" width="900" height="465" aria-label="拖动调整观察角度"></canvas>
+<div class="row" id="legend"><span style="color:#74ead1">● 白道 · 月球轨道</span><span style="color:#90afdb">┄ 黄道面</span><span class="tag">● 交点</span><small>可拖动旋转 · 尺度夸张</small></div>
+<nav id="presets"><button>普通满月</button><button>月全食</button><button>月偏食</button><button>半影月食</button><button>日全食</button><button>日环食</button></nav>
+<div class="row"><button id="play">▶ 播放食程</button><button id="cycle">绕行一周</button><button id="center">回到朔 / 望</button><b id="offset"></b></div>
+<input type="range" min="-6" max="6" step=".005" value="0" id="hours" aria-label="距离朔望的小时数">
+<div class="form"><div><div class="row"><label for="inc">白黄交角</label><b id="iv"></b></div><input id="inc" type="range" min="0" max="15" step=".001" value="5.145"><nav><button id="flat">压平 0°</button><button id="normal">恢复 5.145°</button></nav></div>
+<div><div class="row"><label for="node">升交点方位</label><b id="nv"></b></div><input type="range" id="node" min="-180" max="180" step=".1" value="-65">
+<div class="row"><label for="dist">地月距离</label><b id="dv"></b></div><input type="range" id="dist" min="356000" max="407000" step="100" value="384400"></div></div>
+<small>太阳在左，地球背日方向为 0°。轨道高度放大 3 倍，交点处月球穿过黄道面。交角归零后两平面重合。</small></article>
+<section><div class="row"><h2>02　遮挡检验</h2><small>理想模型</small></div><div id="event"></div><canvas id="lens" width="650" height="390"></canvas><p id="reason"></p>
+<div id="shade"><label><input type="checkbox" checked id="red"> 模拟大气折射与散射</label><p>地球大气散射掉更多短波光，一部分红光折入本影。取消勾选可比较没有这束红光的月全食。</p></div>
+<div class="stat"><div><small>离黄道面高度</small><b id="height"></b></div><div><small>偏离影轴</small><b id="miss"></b></div></div><small id="metric"></small>
+<details><summary>看懂放大图</summary><p>月食图沿日地轴观察，外圈是半影边界，内圈是本影边界。月球只有全部进入内圈才发生月全食。日食图模拟地球向阳面中心的观察者，黑圆为月球，金圆为太阳。别处可能看到不同食象。亮度与红色为教学示意。请勿裸眼直视太阳。</p></details></section></main>
+<section><div class="row"><h2>03　把月球轨道压平一年</h2><button id="compare">对比 0° 与 5.145°</button></div>
+<p>以 2026 年北京时间的 25 次朔望为样本。改变上方白黄交角，观察哪些月亮会落进影子。</p>
+<div class="stat" id="counts"></div><div id="year"></div><p id="diff"></p>
+<small>绿色为可能发生食的朔望，点日期查看历表。按真实月球黄纬的正弦随倾角正弦缩放，使用各次实际距离，估算朔望瞬间影锥是否相交。日食按全球任一地点，月食含半影。上方单次演示的交点、距离不影响全年。边缘事件可能漏判。</small>
+<p id="actual"></p></section>
+<div class="split"><section id="calendar"><h2>04　真实月相 · 北京时间 2026</h2><nav><input type="datetime-local" id="date" min="2026-01-01T00:00" max="2026-12-31T23:59" value="2026-09-25T20:00"><button id="festival">中秋夜</button><button id="full">中秋后的望</button></nav>
+<div class="stat"><canvas id="moon" width="150" height="150"></canvas><div><b id="light"></b><span id="lat"></span></div></div><p id="when"></p><div id="dates"><nav id="table"></nav></div><small>朔望时刻取自美国海军天文台，已换算到北京时间。照明比例由 Astronomy Engine 计算，表示月面几何受光比例，不扣除地影遮挡。图示亮面方向采用北半球常见画法。</small></section>
+<section><h2>05　沙罗周期 · 为什么会重演？</h2><p>一次相似的食，需要月相、与交点的相对位置、地月距离同时接近上一次。</p><nav><button id="less">− 1</button><b id="months"></b><button id="more">+ 1</button><button id="reset">回到 223</button></nav><input type="range" min="1" max="446" id="m" value="223" aria-label="朔望月个数"><div id="saros"></div><p>223 个朔望月约为 6585.32 天，即约 18 年 11 天 8 小时。多出的近 8 小时让地球又转了约三分之一圈，日食带通常向西移约 120°。同系列的食相似，地点和遮挡程度会变。</p></section></div>
+<footer>资料与算法　<a href="https://aa.usno.navy.mil/calculated/moon/phases?year=2026">USNO 月相表</a>　<a href="https://science.nasa.gov/moon/eclipses/">NASA 日月食</a>　<a href="https://eclipse.gsfc.nasa.gov/SEsaros/SEperiodicity.html">沙罗周期</a>　<a href="https://github.com/cosinekitty/astronomy">Astronomy Engine · MIT</a><br>轨道实验采用圆轨道、定向太阳光轴与几何影锥，食程时间近似。真实历表独立于所有实验参数。日食观测须使用专用安全设备。</footer>
+<script src="astronomy.browser.min.js"></script><script>
+const $=id=>document.getElementById(id),put=(id,v)=>$(id).textContent=v,A=Astronomy,rad=Math.PI/180,{sin,cos,abs,hypot,PI}=Math,E=6371,M=1737,S=696340,L=149597870
+let view=28,yaw=0,solar=false,angle=0,run=0,start=0,pick=0
+const val=id=>+$(id).value,km=x=>Math.round(x).toLocaleString('en-US')+' km'
+function dot(c,x,y,r,color){c.fillStyle=color;c.beginPath();c.arc(x,y,r,0,2*PI);c.fill()}
+function line(c,a,b,col,w=1){c.strokeStyle=col;c.lineWidth=w;c.beginPath();c.moveTo(...a);c.lineTo(...b);c.stroke()}
+function label(c,s,x,y,color='#e0edff',size=18){c.font=size+'px system-ui';c.fillStyle=color;c.textAlign='center';c.fillText(s,x,y)}
+function sphere(c,x,y,r,color){let g=c.createRadialGradient(x-r*.5,y-r*.35,0,x,y,r);g.addColorStop(0,'#f3fcff');g.addColorStop(.38,color);g.addColorStop(1,'#11233c');dot(c,x,y,r,g)}
+function draw(){
+ let inc=val('inc')*rad,N=val('node')*rad,D=val('dist'),a=angle*rad+(solar?PI:0)
+ function xyz(t){let u=t-N;return [cos(N)*cos(u)-sin(N)*sin(u)*cos(inc),sin(N)*cos(u)+cos(N)*sin(u)*cos(inc),sin(u)*sin(inc)]}
+ // Set the projected longitude exactly, including for nonzero inclination.
+ let u=Math.atan2(sin(a-N),cos(a-N)*cos(inc)),[x,y,z]=xyz(u+N)
+ let c=$('orbit').getContext('2d'),v=view*rad,q=yaw*rad
+ function project(X,Y,Z){return [515+X*cos(q)-Y*sin(q),234-(X*sin(q)+Y*cos(q))*sin(v)-Z*cos(v)]}
+ c.fillStyle='#061023';c.fillRect(0,0,900,465)
+ for(let j=1;j<190;j++)dot(c,(j*317)%899,j*j*19%461,j%3*.45,'#9bbbe06b')
+ function path(fn,col,dash=false){c.beginPath();for(let i=0;i<=240;i++){let p=fn(i*PI/120);c.lineTo(...p)}c.setLineDash(dash?[7,7]:[]);c.strokeStyle=col;c.lineWidth=2;c.stroke();c.setLineDash([])}
+ let r=189*D/384400
+ path(t=>project(r*cos(t),r*sin(t),0),'#6b8eb7',true)
+ const sun=project(-393,0,0),earth=project(0,0,0),moon=project(r*x,r*y,r*z*3)
+ line(c,sun,project(320,0,0),'#e6b96472',2)
+ let shadow=(p,l,width,end,col)=>{let b=project(l,0,0),dir=Math.atan2(b[1]-p[1],b[0]-p[0]),dx=-sin(dir),dy=cos(dir);c.fillStyle=col;c.beginPath();for(let [pt,k] of [[p,width],[b,end],[b,-end],[p,-width]])c.lineTo(pt[0]+k*dx,pt[1]+k*dy);c.closePath();c.fill()}
+ shadow(earth,318,22,44,'#8599cb35');shadow(earth,318,22,9,'#010613dd')
+ path(t=>{let [X,Y,Z]=xyz(t);return project(X*r,Y*r,Z*r*3)},'#63dcc9')
+ if(inc)for(let k of [1,-1]){let p=project(k*r*cos(N),k*r*sin(N),0);dot(c,...p,5,'#ffcc7c');label(c,k===1?'升交点':'降交点',p[0],p[1]+(k===1?-23:56),'#ffcc7c')}
+ else label(c,'两轨道面重合',490,50)
+ c.shadowBlur=36;c.shadowColor='#ffad3b';dot(c,...sun,42,'#ffd181');c.shadowBlur=0
+ label(c,'太阳',sun[0],sun[1]+64)
+ sphere(c,...earth,23,'#338de1');label(c,'地球',515,278)
+ let foot=project(r*x,r*y,0);line(c,foot,moon,'#f8cb85',2)
+ sphere(c,...moon,11,'#ded8c4');label(c,'月球',moon[0],moon[1]>390?moon[1]-23:moon[1]+36)
+ label(c,'观察仰角 '+Math.round(view)+'°',105,35,'#9cb7d6',17)
+ put('iv',val('inc')+'°');put('nv',val('node')+'°');put('dv',km(D));put('height',(z<0?'−':'')+km(abs(z*D)));put('miss',km(D*hypot(y,z)))
+ put('offset',run===2?'轨道进度 '+Math.round(angle)+'°':(solar?'朔':'望')+' '+(angle>0?'+':'')+(angle/.508).toFixed(2)+' h')
+ $('shade').hidden=solar
+ let l=$('lens').getContext('2d');l.fillStyle='#071122';l.fillRect(0,0,650,390)
+ let d=D*hypot(y,z),X=D*abs(x),title,reason
+ if(x>0){
+ let U=E-X*(S-E)/L,P=E+X*(S+E)/L,k=147/P
+ title=d+M<=U?'月全食':d<U+M?'月偏食':d<P+M?'半影月食':'没有月食'
+ dot(l,325,186,147,'#455878');dot(l,325,186,U*k,'#101a2d')
+ label(l,'半影',325,64);label(l,'本影',325,182)
+ let mx=325+y*D*k,my=186-z*D*k
+ if(d<P+M||d<P*1.16){dot(l,mx,my,M*k,'#fff0cf');l.save();l.beginPath();l.arc(mx,my,M*k,0,2*PI);l.clip()
+ let g=l.createRadialGradient(325,186,U*k,325,186,P*k);g.addColorStop(0,'#12182ecc');g.addColorStop(1,'#17284100');dot(l,325,186,P*k,g);dot(l,325,186,U*k,$('red').checked?'#b44627':'#090d17');l.restore()}
+ else{dot(l,540,95,M*k,'#fff0cf');label(l,'月球在画外',540,160)}
+ reason=title==='月全食'?'整个月面都在地球本影里。切换大气开关，观察红月与暗月。':title==='月偏食'?'地球本影只遮住部分月面。':title==='半影月食'?'月球只进入半影，部分阳光仍能照到月面。':'月球避开了地影。俯视时看不见上下偏移，换侧视看看。'
+ put('metric','本影半径 '+km(U)+' · 半影半径 '+km(P))
+ }else{
+ let rs=(X-E)*S/(L-E),k=117/Math.max(rs,M)
+ title=X<=E||d>=rs+M?'本站无日食':d+rs<=M?'日全食':d+M<=rs?'日环食':'日偏食'
+ dot(l,325,185,Math.max(0,rs*k),'#ffce70')
+ if(X>E)dot(l,325+y*D*k,185-z*D*k,M*k,'#020812')
+ reason=title==='日环食'?'月球较远，视直径小于太阳，中心对齐后仍留下一圈阳光。':title==='日全食'?'月球较近，视直径足以遮住整个太阳。':title==='日偏食'?'从这个观测点看，两个圆盘部分重叠。':'从这个观测点看，月球没有遮住太阳。'
+ put('metric','太阳视直径约 0.53° · 月球视直径约 '+(2*Math.asin(M/hypot(X-E,d))/rad).toFixed(3)+'°')
+ }
+ put('event',title);put('reason',reason);label(l,x>0?'地球影锥横截面':'地球向阳面中心所见',325,372,'#b3c9e6',22)
+}
+function stop(){cancelAnimationFrame(runId);run=0;put('play','▶ 播放食程');put('cycle','绕行一周')}
+let runId=0
+function animate(now){if(!run)return
+ let t=Math.min(1,(now-start)/16000)
+ angle=run===1?(t*12-6)*.508:t*360
+ $('hours').value=run===1?angle/.508:0;draw()
+ if(t<1)runId=requestAnimationFrame(animate);else{if(run===2)angle=0;stop();draw()}}
+function play(n){let pause=run===n;stop();if(pause){if(n===2){angle=0;draw()}return}run=n;start=performance.now();put(n===1?'play':'cycle','■ 停止');runId=requestAnimationFrame(animate)}
+$('play').onclick=()=>play(1);$('cycle').onclick=()=>play(2)
+function sync(){stop();angle=val('hours')*.508;draw();annual()}
+function preset(i){Array.from($('presets').children).forEach((b,j)=>b.classList.toggle('on',i===j));pick=i;solar=i>=4;$('inc').value=5.145;$('node').value=[-65,0,-8,-14,0,0][i];$('dist').value=i===4?356500:i===5?406700:384400;$('hours').value=0;sync()}
+Array.from($('presets').children).forEach((b,i)=>b.onclick=()=>preset(i))
+$('center').onclick=()=>{$('hours').value=0;sync()}
+for(let id of ['node','inc','dist','hours'])$(id).oninput=sync
+$('red').onchange=draw
+$('flat').onclick=()=>{$('inc').value=0;sync()}
+$('normal').onclick=()=>{$('inc').value=5.145;sync()}
+function camera(){Array.from($('views').children).forEach(b=>b.classList.toggle('on',+b.dataset.v===view&&!yaw));draw()}
+$('views').onclick=e=>{if(e.target.dataset.v){view=+e.target.dataset.v;yaw=0;camera()}}
+let drag
+$('orbit').onpointerdown=e=>{drag=[e.clientX,e.clientY,view,yaw];$('orbit').setPointerCapture(e.pointerId)}
+$('orbit').onpointermove=e=>{if(drag){yaw=Math.max(-20,Math.min(20,drag[3]+(e.clientX-drag[0])*.18));view=Math.max(0,Math.min(90,drag[2]+(drag[1]-e.clientY)*.45));camera()}}
+$('orbit').onlostpointercapture=()=>drag=null
+const stamps='01031003 01181952 02012209 02171201 03031138 03190123 04020212 04171152 05011723 05162001 05310845 06150254 06292356 07140943 07291436 08121737 08280418 09110327 09261649 10101550 10260412 11090702 11241453 12090052 12240128'.split(' ')
+const fmt=d=>new Date(+d+28800000).toISOString().slice(0,16)
+const events=stamps.map((s,i)=>{
+ let t=new Date(Date.UTC(2026,+s.slice(0,2)-1,+s.slice(2,4),+s.slice(4,6),+s.slice(6))),m=A.EclipticGeoMoon(t)
+ return {t,stamp:fmt(t),isSun:i%2===1,dist:m.dist*L,lat:m.lat,sun:A.HelioDistance('Earth',t)*L}
+})
+function count(inc){
+ let sun=0,moon=0
+ let hits=events.map(e=>{
+ let b=Math.min(1,abs(sin(e.lat*rad))*sin(inc*rad)/sin(5.145*rad)),x=e.dist*Math.sqrt(1-b*b)
+ let hit=e.dist*b<E+M+x*(S+(e.isSun?M:E))/(e.sun+(e.isSun?-x:0))
+ if(hit){if(e.isSun)sun++;else moon++}return hit})
+ return {hits,sun,moon}
+}
+function annual(){
+ let v=val('inc'),r=count(v),base=count(5.145),flat=count(0)
+ $('counts').innerHTML='<div>白黄交角<b>'+v+'°</b></div><div>日食候选<b>'+r.sun+' / 12</b></div><div>月食候选<b>'+r.moon+' / 13</b></div>'
+ $('year').innerHTML=events.map((e,i)=>'<button data-e="'+i+'" class="'+(r.hits[i]?'hit':'')+'">'+e.stamp.slice(5,10)+'<br>'+(e.isSun?'朔':'望')+(r.hits[i]?' ●':'')+'</button>').join('')
+ put('diff','0° 时有 '+flat.sun+' 次日食、'+flat.moon+' 次月食。恢复 5.145° 后，模型筛出 '+base.sun+' 次日食、'+base.moon+' 次月食。')
+}
+$('compare').onclick=()=>{ $('inc').value=val('inc')===0?5.145:0;sync()}
+$('table').innerHTML=events.map((e,i)=>'<button data-e="'+i+'">'+(e.isSun?'朔 ':'望 ')+e.stamp.slice(5).replace('T',' ')+'</button>').join('')
+function choose(e){if(e.target.dataset.e!=null){$('date').value=events[+e.target.dataset.e].stamp;calendar();$('calendar').scrollIntoView({block:'center'})}}
+$('year').onclick=choose;$('table').onclick=choose
+function calendar(){
+ let s=$('date').value;if(!s||!s.startsWith('2026-')){$('date').value='2026-09-25T20:00';s=$('date').value}
+ let t=new Date(s+':00+08:00'),m=A.EclipticGeoMoon(t),f=A.Illumination('Moon',t).phase_fraction,a=A.MoonPhase(t)
+ put('light',(100*f).toFixed(2)+'% 受光');put('lat','月球黄纬 '+m.lat.toFixed(2)+'° · '+km(m.dist*L))
+ let close=events.reduce((a,b)=>abs(a.t-t)<abs(b.t-t)?a:b)
+ put('when','最近的'+(close.isSun?'朔':'望')+'在 '+close.stamp.replace('T',' ')+'。'+(s.startsWith('2026-09-25')?'中秋当晚还没到望，农历十七凌晨才到。':''))
+ let c=$('moon').getContext('2d');dot(c,75,75,75,'#34445c');c.fillStyle='#ffedcd'
+ for(let i=-74;i<=74;i++){let b=Math.sqrt(74*74-i*i);c.fillRect(75+(a<180?b*(1-2*f):-b),75+i,2*b*f,1.3)}
+}
+$('date').onchange=calendar;$('festival').onclick=()=>{$('date').value='2026-09-25T20:00';calendar()}
+$('full').onclick=()=>{$('date').value=events[18].stamp;calendar()}
+function saros(){
+ let n=val('m'),days=n*29.53058885
+ put('months',n+' 个朔望月')
+ $('saros').innerHTML='<p>经过 '+days.toFixed(3)+' 天，距最近的整数周期还有以下差值。</p>'+[[27.21222,'交点月'],[27.55455,'近点月']].map(([d,name])=>{
+ let k=Math.round(days/d),delta=abs(days-k*d)
+ return '<div>'+k+' 个'+name+' · 相差 '+(delta*24).toFixed(2)+' 小时</div><div class="bar"><div style="width:'+100*(1-2*delta/d)+'%"></div></div>'}).join('')+'<small>色条越长，表示越接近整数周期。</small>'
+}
+$('m').oninput=saros;$('less').onclick=()=>{$('m').stepDown();saros()};$('more').onclick=()=>{$('m').stepUp();saros()};$('reset').onclick=()=>{$('m').value=223;saros()}
+put('actual','2026 年全球实际食象（北京时间） · 2 月 17 日日环食、3 月 3 日月全食、8 月 13 日日全食（食甚）、8 月 28 日月偏食。')
+preset(0);calendar();saros()
+</script></body></html>
