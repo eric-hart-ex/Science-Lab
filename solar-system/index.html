@@ -5,18 +5,19 @@
 *{box-sizing:border-box}body{margin:0 auto;padding:15px 2vw 28px;max-width:1760px;background:radial-gradient(ellipse at 70% 0,#142b43,transparent 58%),#050d1b;color:#e9f2ff;font:14px/1.6 system-ui,"Microsoft Yahei",sans-serif;font-variant-numeric:tabular-nums}body:fullscreen{overflow:auto;background:#050d1b}a{text-decoration:none;color:#80dece}button,input,select{font:inherit;color:inherit;accent-color:#74e9cf;color-scheme:dark;cursor:pointer;background:#14263f;border:1px solid #2c4361;border-radius:9px;padding:7px 11px;max-width:100%}button:hover,a:hover,select:hover{border-color:#69dcca;color:white}button:disabled,select:disabled,input:disabled{opacity:.42;cursor:default}input[type=range]{width:100%;margin:12px 0;padding:0}nav,.row,.tools,header{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.row,header{justify-content:space-between}header{margin-bottom:13px}h1,h2,p{margin:0}h1{font-size:clamp(20px,2vw,29px);letter-spacing:1px}h2{font-size:19px}small,summary,label,p{color:#a7bdd7}small{font-size:12px}summary{cursor:pointer}b{color:#79e6d2}em{color:#ffcb83;font-style:normal}nav,section,aside,details{background:#0d192ddf;border:1px solid #263a56;border-radius:15px;padding:14px;margin-bottom:12px;min-width:0}nav{padding:5px;display:grid;grid-template-columns:1.35fr 1fr 1.15fr 1fr 1fr}nav a{text-align:center;color:#b8cce4;padding:8px;border-radius:10px}nav a:first-child,.active,#play{background:#74e3cf;color:#061a26;font-weight:700}main{display:grid;grid-template-columns:minmax(0,1fr) clamp(315px,25vw,400px);gap:12px}#stage{position:relative;background:#050c1b;border:1px solid #233b58;border-radius:12px;margin:10px 0;overflow:hidden}canvas{display:block}#scene{width:100%;height:clamp(425px,54vh,780px);cursor:grab;touch-action:none}#scene:active{cursor:grabbing}.hud{pointer-events:none;position:absolute;left:13px;top:11px;display:grid;gap:3px;text-shadow:0 1px 5px #000}#guide{position:absolute;bottom:8px;left:10px;right:10px;pointer-events:none;text-shadow:0 1px 4px #000}#objects{gap:5px;margin:8px 0}#objects button{padding:5px 9px}#objects i{display:inline-block;width:9px;height:9px;border-radius:100%;margin-right:5px}#portrait{width:122px;height:122px}#readout{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}#readout div{background:#081528;padding:8px;border-radius:9px}#readout strong{display:block;font-size:16px}#facts div{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid #23364e;padding:4px 0;color:#abc1db}#facts span{color:white;text-align:right}#description{min-height:45px}#clock{gap:9px}#clock button{padding:6px 10px}.lesson{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px}.lesson p{margin:5px 0}.tag{letter-spacing:2px;font:12px monospace;color:#86b1d5}#lab{background:#12243a;border-radius:12px;padding:12px}#lab .tools{margin:7px 0}#lab button{font-size:13px;padding:5px 8px}#visibility{margin:10px 0}#scaleOutput{overflow:auto;line-height:2}.hide,[hidden]{display:none!important}input[type=number]{width:95px}details p{margin-top:8px}#zoom{font-size:12px}.muted{color:#93acc8}
 @media(max-width:1000px){main,.lesson{display:block}.lesson div{margin-bottom:12px}#facts{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}#scene{height:55vw;min-height:370px}}
 @media(max-width:680px){body{padding:9px;font-size:13px}section,aside,details{padding:10px}nav{grid-template-columns:1fr 1fr;gap:2px}nav a:first-child{grid-column:span 2}nav a{padding:6px 3px}button,select{padding:6px 8px}.tools{gap:5px}#facts{display:block}#scene{height:410px}#guide{font-size:10px}#clock{gap:5px}.hud{left:6px}#portrait{width:98px;height:98px}}
-</style></head>
+#modules{margin:0 0 12px;gap:6px}#modules button{flex:auto}#work h2{color:#ffce90;margin-bottom:8px}#work p{margin:9px 0}#work .tools{margin:10px 0}#work canvas{width:100%;background:#050e20;border-radius:14px}#work .cells{display:grid;grid-template-columns:1.55fr 1fr;gap:18px;align-items:center}#work .box{background:#071529;border-radius:12px;padding:14px;margin:9px 0}#work strong{font-size:20px;color:#7ce6ce}#work table{width:100%;text-align:left;border-collapse:collapse;white-space:nowrap}#work td,#work th{padding:9px;border-bottom:1px solid #263c55}#work .scroll{overflow:auto}#work .range{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}#work input[type=number]{width:105px}#work .arrival{color:#82ebcf}#work small{display:block;margin:6px 0}#work a{text-decoration:underline}#work .age td:last-child{color:#ffcf91}@media(max-width:850px){#work .cells{display:block}#work td,#work th{padding:7px}} </style></head>
 <body>
-<header><div><div class="tag">SCIENCE-LAB　 /　01　·　SOLAR SYSTEM</div><h1>太阳系与行星轨道实验室</h1></div><div class="tools"><button id="reset">↺ 恢复默认</button><button id="fs">全屏</button></div></header>
+<header><div><div class="tag">SCIENCE-LAB　 /　01　·　SOLAR SYSTEM　 /　V2.0</div><h1>太阳系与行星轨道实验室</h1></div><div class="tools"><button id="reset">↺ 恢复默认</button><button id="fs">全屏</button></div></header>
 <nav><a href="./">01　太阳系与行星轨道实验室</a><a href="../index.html#seasons">02　二十四节气</a><a href="../eclipse/index.html">03　日月食与月球轨道</a><a href="../index.html#calendar">04　十九年七闰</a><a href="../altitude/index.html">05　从天安门到太空</a></nav>
-<main><div><section>
+<div id="modules" class="tools"><button class="active">轨道总览</button><button>开普勒三定律</button><button>光速旅行</button><button>行星年龄</button><button>行星四季</button><button>冥王星与小行星带</button><button>天然卫星</button></div>
+<section id="work" hidden></section><section id="dwarf" hidden><b>05　海王星之外与火木之间</b><p>冥王星绕日约两圈时，海王星约走三圈。切换侧视，观察冥王星轨道与黄道面的夹角。主带以 560 个示意点表示分布，不对应真实小行星的星历。</p><div class="tools"><button id="farView">冥王星 · 斜视</button><button id="beltView">小行星带 · 俯视</button></div></section><main><div><section>
 <div class="row"><div class="tools" id="views"><button data-angle="90">俯视 90°</button><button data-angle="45" class="active">斜视 45°</button><button data-angle="0">侧视 0°</button><button id="all">全景</button></div>
 <div class="tools"><select id="camera" aria-label="观察位置"><option value="out">外部观察</option><option value="follow">跟随所选天体</option><option value="sun">太阳看星空</option><option value="earth">地球看星空</option></select><select id="scale" aria-label="比例"><option>教学比例</option><option>真实距离</option><option>真实大小对比</option><option>完全真实比例</option></select></div></div>
 <div id="stage"><canvas id="scene" aria-label="三维行星轨道，拖动旋转，滚轮或双指缩放"></canvas><div class="hud"><b id="mode"></b><small id="zoom"></small></div><small id="guide"></small></div>
-<div class="row"><div class="tools"><label><input id="paths" type="checkbox" checked>轨道</label><label><input id="plane" type="checkbox" checked>黄道面</label><label><input id="nodes" type="checkbox">交点</label><label><input id="aps" type="checkbox" checked>近日点 / 远日点</label><label><input id="trail" type="checkbox">残影</label><label><input id="names" type="checkbox" checked>名称</label></div><div class="tools"><button id="minus">−</button><button id="plus">＋</button></div></div>
+<div class="row"><div class="tools"><label><input type="checkbox" id="belt" checked>小行星带</label><label><input id="paths" type="checkbox" checked>轨道</label><label><input id="plane" type="checkbox" checked>黄道面</label><label><input id="nodes" type="checkbox">交点</label><label><input id="aps" type="checkbox" checked>近日点 / 远日点</label><label><input id="trail" type="checkbox">残影</label><label><input id="names" type="checkbox" checked>名称</label></div><div class="tools"><button id="minus">−</button><button id="plus">＋</button></div></div>
 <div id="objects" class="tools"></div><div id="visibility" class="tools"></div><small id="hint"></small>
 </section>
-<section><div class="row"><b>模拟时钟 · 北京时间</b><button id="now">回到现在</button></div><div id="clock" class="tools" style="margin-top:9px"><input aria-label="北京时间" id="date" type="datetime-local" step="1" min="1800-01-01T00:00" max="2199-12-31T23:59:59"><button id="play">Ⅱ 暂停</button><button id="reverse">正放 →</button><select id="speed" aria-label="时间倍率"><option value="1">实时</option><option value="3600">1 小时 / 秒</option><option value="86400" selected>1 日 / 秒</option><option value="864000">10 日 / 秒</option><option value="2592000">30 日 / 秒</option><option value="31557600">1 年 / 秒</option><option value="315576000">10 年 / 秒</option></select></div>
+<section id="timePanel"><div class="row"><b>模拟时钟 · 北京时间</b><button id="now">回到现在</button></div><div id="clock" class="tools" style="margin-top:9px"><input aria-label="北京时间" id="date" type="datetime-local" step="1" min="1800-01-01T00:00" max="2199-12-31T23:59:59"><button id="play">Ⅱ 暂停</button><button id="reverse">正放 →</button><select id="speed" aria-label="时间倍率"><option value="1">实时</option><option value="3600">1 小时 / 秒</option><option value="86400" selected>1 日 / 秒</option><option value="864000">10 日 / 秒</option><option value="2592000">30 日 / 秒</option><option value="31557600">1 年 / 秒</option><option value="315576000">10 年 / 秒</option></select></div>
 <div class="tools" id="steps" style="margin-top:10px"><button>− 1 年</button><button>− 1 月</button><button>− 1 日</button><button>＋ 1 日</button><button>＋ 1 月</button><button>＋ 1 年</button></div><small id="timeNote">可输入历史日期或生日。支持 1800–2199 年，远离现代时精度会下降。</small></section>
 </div>
 <aside><div class="row"><div><div class="tag">BODY　 /　天体档案</div><h2 id="bodyName"></h2><small id="kind"></small><div><button id="follow">◎ 跟随</button></div></div><canvas id="portrait" width="244" height="244" aria-label="自转示意"></canvas></div>
@@ -44,13 +45,14 @@ const bodies=[
 ['木星','Jupiter','#e7b997',142984,'1.898×10²⁷',1326,23.1,59.5,-110,9.925,4332.59,3.13,115,5.203,'质量最大的行星。转一圈只要约十小时，云带具有不同的流速。'],
 ['土星','Saturn','#eed49c',120536,'5.683×10²⁶',687,9,35.5,-140,10.7,10759.22,26.73,293,9.537,'土星环主要由冰粒构成。气态巨行星的内部自转周期不易测定。'],
 ['天王星','Uranus','#80e4e6',51118,'8.681×10²⁵',1270,8.7,21.3,-195,-17.24,30688.5,97.77,29,19.19,'自转轴几乎躺在轨道面上。轴倾角大，公转轨道倾角却很小。'],
-['海王星','Neptune','#678dff',49528,'1.024×10²⁶',1638,11,23.5,-200,16.11,60182,28.32,16,30.07,'海王星公转一圈约需 165 个地球年。高速播放时注意地球与它的角速度差。']]
+['海王星','Neptune','#678dff',49528,'1.024×10²⁶',1638,11,23.5,-200,16.11,60182,28.32,16,30.07,'海王星公转一圈约需 165 个地球年。高速播放时注意地球与它的角速度差。'],
+['冥王星','Pluto','#cfada0',2376,'1.303×10²²',1850,.62,1.21,-225,-153.29,90560,122.53,5,39.48,'矮行星。轨道倾角约 17°，公转两圈的时间接近海王星公转三圈。轨道投影相交不等于会相撞。']]
 const canvas=$('scene'),ctx=canvas.getContext('2d'),rot=A.Rotation_EQJ_ECL(),zero=[0,0,0],clamp=(x,l,h)=>max(l,min(x,h)),add=(a,b)=>a.map((x,j)=>x+b[j]),mul=(a,k)=>a.map(x=>x*k),sub=(a,b)=>add(a,mul(b,-1)),dot=(a,b)=>a.reduce((s,x,j)=>s+x*b[j],0),cross=([a,b,c],[x,y,z])=>[b*z-c*y,c*x-a*z,a*y-b*x],len=a=>hypot(...a),unit=a=>mul(a,1/(len(a)||1)),fix=(n,k=2)=>n.toFixed(k),vec=v=>[v.x,v.y,v.z]
 let time=Date.now(),playing=true,direction=1,selected=3,shown=bodies.map(()=>true),factor=1,override={},pitch=45,target=45,yaw=0,zoom=1,goal=1,W,H,dpr,hit=[],states=[],lastTime,history=[],lastHist=-Infinity,dirty=true,lastProfile=0
 const scale=()=>$('scale').selectedIndex,sky=()=>['sun','earth'].includes(V('camera')),teaching=()=>factor!==1||Object.keys(override).length>0
 function state(i,date){
  if(!i)return {p:zero,v:zero}
- let s=A.RotateState(rot,A.HelioState(bodies[i][1],date)),p=vec(s),v=[s.vx,s.vy,s.vz],normal=unit(cross(p,v)),mu=.0002959122082855911*(1+[0,.166e-6,2.447e-6,3.04e-6,.323e-6,.0009548,.0002859,.00004366,.0000515][i])
+ let s=A.RotateState(rot,A.HelioState(bodies[i][1],date)),p=vec(s),v=[s.vx,s.vy,s.vz],normal=unit(cross(p,v)),mu=.0002959122082855911*(1+[0,.166e-6,2.447e-6,3.04e-6,.323e-6,.0009548,.0002859,.00004366,.0000515,.00000000655][i])
  let ev=sub(mul(cross(v,cross(p,v)),1/mu),unit(p)),e=len(ev),a=1/(2/len(p)-dot(v,v)/mu),P=unit(ev),Q=cross(normal,P),inc=acos(clamp(normal[2],-1,1))/rad
  let node=unit([-normal[1],normal[0],0]);if(len(node)<.5)node=[1,0,0]
  return {p,v,inc,node,P,Q,a,e}
@@ -86,7 +88,7 @@ function sphere(c,x,y,r,i){
  let spin=(time/day-10957.5)*24/b[9]*T
  for(let k=0;k<32;k++){
  let a=k*2.4+spin,lat=sin(k*35.39)*.94,dy=r*lat,dx=r*sqrt(1-lat*lat)
- if(i>4||i===2){c.fillStyle=k%2?'#ffffff19':'#53261929';c.fillRect(-r,dy,2*r,r*.065)}
+ if((i>4&&i<9)||i===2){c.fillStyle=k%2?'#ffffff19':'#53261929';c.fillRect(-r,dy,2*r,r*.065)}
  if(cos(a)<0)continue
  c.fillStyle=i===3?(k%3?'#3d935caa':'#f0ffff99'):k%3?'#13224033':'#ffffff55'
  c.beginPath();c.ellipse(dx*sin(a),dy,max(.01,dx*cos(a)*(i===3?.28:.13)),r*(i===3?.15:.045),0,0,T);c.fill()
@@ -101,7 +103,7 @@ function sphere(c,x,y,r,i){
 function profile(){
  let i=selected,b=bodies[i],s=states[i],r=len(s.p),c=$('portrait').getContext('2d')
  c.clearRect(0,0,244,244);sphere(c,122,122,i===6?61:87,i)
- put('bodyName',b[0]+' · '+b[1]);put('kind',i===0?'恒星':i<5?'类地行星':i<7?'气态巨行星':'冰巨行星');put('description',b[14])
+ put('bodyName',b[0]+' · '+b[1]);put('kind',i===0?'恒星':i<5?'类地行星':i<7?'气态巨行星':i===9?'矮行星':'冰巨行星');put('description',b[14])
  const distance=x=>x<.1?fix(x*AU/1e4,0)+' 万 km':fix(x*AU/1e8,3)+' 亿 km'
  $('readout').innerHTML=[['日距',distance(r)],['距地球',distance(len(sub(s.p,states[3].p)))],['日心速度',fix(len(s.v)*AU/86400)+' km/s'],['光行时 · 从日心',fix(r*AU/299792.458/60)+' 分']].map(([l,v])=>'<div><small>'+l+'</small><strong>'+v+'</strong></div>').join('')
  let rows=[['赤道直径',b[3].toLocaleString()+' km'],['质量',b[4]+' kg'],['平均密度',b[5]+' kg/m³'],['重力',b[6]+' m/s²'],['逃逸速度',b[7]+' km/s'],[i?'平均温度':'光球温度',b[8]+' °C'],['自转周期',(b[9]<0?'逆向 · ':'')+(abs(b[9])>48?fix(abs(b[9])/24)+' 天':abs(b[9])+' 小时')]]
@@ -127,7 +129,7 @@ function render(){
  for(let i=1;i<=360;i++)dot2(ctx,(i*137.815%1)*W,((i*i*31.3137)%1)*H,.43+i%4*.19,i%5?'#accaff44':'#e0eaff88')
  hit=[]
  let ca=cos(yaw*rad),sa=sin(yaw*rad),cp=cos(pitch*rad),sp=sin(pitch*rad)
- let k=min(W*.445,H*.415/max(.65,abs(sp)))/(sc===0?3.24:31.3)*zoom
+ let k=min(W*.445,H*.415/max(.65,abs(sp)))/(sc===0?(shown[9]?3.84:3.24):(shown[9]?50.8:31.3))*zoom
  let center=V('camera')==='follow'?convert(tilt(states[selected].p,selected)):zero
  function proj(p){
  let [x,y,z]=sub(p,center),b=sa*x+ca*y
@@ -156,11 +158,17 @@ function render(){
  bodies.forEach((b,i)=>{if(shown[i]){let r=b[3]*ratio/2;addBody(i,x+r,H/2,0,r);x+=2*r+gap}})
  put('guide','直径等比例 · 间距仅为排版 · 隐藏太阳可放大行星')
  }else{
- let extent=(sc===0?3.25:31.5)
+ let extent=(sc===0?3.86:50.8)
  if(C('plane')){
  for(let j=-4;j<=4;j++){let v=j*extent/4,b=sqrt(max(0,extent*extent-v*v));path([proj([v,-b,0]),proj([v,b,0])],'#31567355');path([proj([-b,v,0]),proj([b,v,0])],'#31567355')}
  path(Array.from({length:121},(_,j)=>proj([extent*cos(T*j/120),extent*sin(T*j/120),0])),'#45627d66',1,[4,6])
  }
+ if(C('belt')){
+ for(let j=1;j<=560;j++){
+ const a=2.1+(j*.61803399%1)*1.2,t=T*((time/day-10957.5)/(365.256*a**1.5)+j*.37719),inc=rad*(j%12)*(factor===0?0:1)
+ const [bx,by]=proj(convert([a*cos(t),a*sin(t)*cos(inc),a*sin(t)*sin(inc)*(j%2?1:-1)]))
+ dot2(ctx,bx,by,.55+j%4*.19,'#d7c6a066')
+ }}
  trails()
  states.forEach((s,i)=>{
  if(!shown[i])return
@@ -174,7 +182,7 @@ function render(){
  for(let f of [1,-1]){let n=mul(s.node,f),r=s.a*(1-s.e*s.e)/(1+s.e*dot(n,s.P));mark(project(mul(n,r),i),f===1?'升交点':'降交点','#6cf5c4',f===1?-12:20)}
  }
  }
- let radius=sc===3?k*bodies[i][3]/(2*AU):[17,4,6,6.6,5,13,10,8,8][i]*(tiny?.72:1)*clamp(zoom**.18,.7,2.4)
+ let radius=sc===3?k*bodies[i][3]/(2*AU):[17,4,6,6.6,5,13,10,8,8,4.5][i]*(tiny?.72:1)*clamp(zoom**.18,.7,2.4)
  addBody(i,...project(s.p,i),radius)
  })
  put('guide',sc===3?'统一尺度 · 星体可能小于 1 像素，双击名称或用跟随放大':'拖动旋转 · 滚轮或双指缩放 · 双击天体跟随')
@@ -205,7 +213,7 @@ function buttons(){
  Array.from($('objects').children).forEach((el,i)=>{el.classList.toggle('active',i===selected);el.style.opacity=shown[i]?1:.45})
  Array.from($('views').querySelectorAll('[data-angle]')).forEach(el=>el.classList.toggle('active',!sky()&&scale()!==2&&+el.dataset.angle===target))
  $('scale').disabled=sky()
- for(let id of ['paths','plane','nodes','aps','trail'])$(id).disabled=sky()||scale()===2
+ for(let id of ['belt','paths','plane','nodes','aps','trail'])$(id).disabled=sky()||scale()===2
  for(let id of ['minus','plus'])$(id).disabled=!sky()&&scale()===2
  put('follow',V('camera')==='follow'?'退出跟随':'◎ 跟随')
  dirty=true;lastProfile=-1e6
@@ -235,7 +243,7 @@ $('scale').onchange=()=>{camera('out');zoom=goal=1}
 $('views').onclick=e=>{if(e.target.dataset.angle)overview(+e.target.dataset.angle)}
 $('all').onclick=()=>overview()
 $('plus').onclick=()=>adjust(goal*1.6);$('minus').onclick=()=>adjust(goal/1.6)
-for(let id of ['paths','plane','nodes','aps','trail','names'])$(id).onchange=buttons
+for(let id of ['belt','paths','plane','nodes','aps','trail','names'])$(id).onchange=buttons
 function experiment(f){factor=f;override={};buttons()}
 Array.from($('incButtons').children).forEach((b,i)=>b.onclick=()=>experiment([1,0,5,10][i]))
 $('custom').oninput=()=>{if(selected)override[selected]=+$('custom').value;buttons()}
@@ -287,7 +295,7 @@ $('fs').onclick=async()=>{try{if(document.fullscreenElement)await document.exitF
 document.onfullscreenchange=()=>put('fs',document.fullscreenElement?'退出全屏':'全屏')
 $('reset').onclick=()=>{
  $('scale').selectedIndex=0;overview();experiment(1);select(3);time=Date.now();direction=1;put('reverse','正放 →');$('speed').value=86400
- for(let id of ['paths','plane','nodes','aps','trail','names'])$(id).checked=!['nodes','trail'].includes(id)
+ for(let id of ['belt','paths','plane','nodes','aps','trail','names'])$(id).checked=!['nodes','trail'].includes(id)
  shown.fill(true);shown.forEach((v,i)=>$('vis'+i).checked=true);$('meter').value=1;model();setPlaying(true);buttons()
 }
 let previous=0
@@ -298,9 +306,9 @@ function frame(now){
  if(abs(target-pitch)>.001||abs(goal-zoom)>.0001){
  let t=1-Math.exp(-dt*12);pitch+=(target-pitch)*t;zoom+=(goal-zoom)*t;dirty=true
  }else if(pitch!==target||zoom!==goal){pitch=target;zoom=goal;dirty=true}
- if(dirty){render();if(now-lastProfile>100){profile();lastProfile=now}dirty=false}
- if(!playing&&now-lastProfile>120){profile();lastProfile=now}
+ if(dirty&&!$('work').hidden){dirty=false}else if(dirty){render();if(now-lastProfile>100){profile();lastProfile=now}dirty=false}
+ if(!playing&&now-lastProfile>120&&$('work').hidden){profile();lastProfile=now}
  requestAnimationFrame(frame)
 }
 window.addEventListener('resize',resize);resize();model();buttons();requestAnimationFrame(frame)
-</script><script src="../music.js" defer></script></body></html>
+</script><script src="experiments.js"></script><script src="../music.js" defer></script></body></html>
