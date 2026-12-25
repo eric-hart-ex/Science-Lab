@@ -19,19 +19,20 @@
  const el=id=>ui.getElementById(id),key='ScienceLab.audio.v1.',player=new Audio()
  function read(k,d){try{return localStorage.getItem(key+k)??d}catch{return d}}
  function save(k,v){try{localStorage.setItem(key+k,v)}catch{}}
- let enabled=read('on','1')==='1',waiting=false,ready=false,url='',ticket=0,stamp=0
+ let enabled=true,waiting=false,ready=false,url='',ticket=0,stamp=0
  const songs=[['first.m4a','一生何求 — 温兆伦'],['background.mp3','借漫天的雪 · DJEva版 — 张太保']]
  let index=0,local=false
  function position(){try{const p=JSON.parse(sessionStorage.getItem(key+'queue2'));if(p&&[0,1].includes(p.index)&&Number.isFinite(p.time))return p}catch{}return {index:0,time:0}}
  function persist(t){try{sessionStorage.setItem(key+'queue2',JSON.stringify({index,time:t}))}catch{}}
  player.loop=false
+ player.preload='auto';player.autoplay=true
  function display(){
- el('main').textContent=!ready?'♫ 选音乐':waiting?'♫ 点按播放':player.paused?'♫ 已暂停':'♫ 播放中'
+ el('main').textContent=!ready?'♫ 选音乐':waiting?'♫ 点击页面开启音乐':player.paused?'♫ 已暂停':'♫ 播放中'
  el('toggle').textContent=player.paused?'播放':'暂停'
  }
  function open(on){el('panel').hidden=!on;el('main').setAttribute('aria-expanded',String(on))}
  function volume(){player.volume=Number(el('volume').value)/100;el('vol').textContent=el('volume').value+'%'}
- el('volume').value=read('volume','18');volume()
+ el('volume').value=Number(read('volume','18'))||18;volume()
  el('volume').oninput=()=>{volume();save('volume',el('volume').value)}
  function dbFile(file){
  return new Promise((resolve,reject)=>{
@@ -58,7 +59,7 @@
  display()
  }
  function source(file,resume){
- player.pause()
+ player.pause();player.autoplay=enabled
  if(url)URL.revokeObjectURL(url)
  url=file?URL.createObjectURL(file):''
  local=!!file;player.loop=local
@@ -71,19 +72,20 @@
  }
  el('file').onchange=()=>{
  const file=el('file').files[0];if(!file)return
- ticket++;enabled=true;save('on','1');save('time',0);source(file,false)
+ ticket++;enabled=true;save('time',0);source(file,false)
  save('track','local');dbFile(file).then(()=>el('note').textContent='已保存在此浏览器，切换专题可续播。').catch(()=>el('note').textContent='浏览器未允许保存，本次仅在当前页播放。')
  el('file').value=''
  }
  el('choose').onclick=()=>el('file').click()
  el('toggle').onclick=()=>{
  if(!ready){el('file').click();return}
- enabled=player.paused;save('on',enabled?'1':'0')
+ enabled=player.paused;player.autoplay=enabled
  if(enabled)play();else{waiting=false;player.pause();remember();display()}
  }
  el('main').onclick=()=>{if(waiting)play();open(el('panel').hidden)}
  el('close').onclick=()=>open(false)
  document.addEventListener('click',e=>{if(!e.composedPath().includes(host)){open(false);if(waiting)play()}})
+ for(const event of ['pointerdown','pointerup','touchend'])document.addEventListener(event,e=>{if(waiting&&!e.composedPath().includes(host))play()},{capture:true,passive:true})
  document.addEventListener('keydown',e=>{if(e.key==='Escape')open(false);else if(waiting&&!e.repeat)play()})
  player.onplaying=()=>{waiting=false;display()}
  player.onpause=display
@@ -92,7 +94,7 @@
  window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
  document.addEventListener('fullscreenchange',()=>{const f=document.fullscreenElement;if(f&&!f.contains(host))f.append(host);else if(!f)document.body.append(host)})
  function switchSong(n){
- ticket++;index=n;enabled=true;save('on','1');save('track','default')
+ ticket++;index=n;enabled=true;save('track','default')
  el('note').textContent='两首顺序循环，切换专题继续播放。';source(null,false)
  }
  el('default').onclick=()=>switchSong(0)
