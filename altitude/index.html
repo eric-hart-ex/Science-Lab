@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>从天安门到太空 · Altitude Lab</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1450px;padding:2vw 3vw;background:radial-gradient(ellipse at 75% 0,#173244,transparent 58%),#08121e;color:#eef6fa;font:15px/1.65 system-ui,"Microsoft Yahei",sans-serif}header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{margin-bottom:20px}strong,em{color:#7eead9;font-style:normal}small,summary,.tag{font:12px/1.7 monospace;letter-spacing:1px;color:#a6bbc9}h1,h2,p{margin:0}h1{font-size:clamp(23px,3vw,39px);letter-spacing:1px}h2{font-size:24px}main{display:grid;grid-template-columns:1.75fr 1fr;gap:16px}article,section,details{background:#101f2ef2;border:1px solid #2c4053;border-radius:20px;overflow:hidden;min-width:0}section,details,.pad{padding:20px}#screen{height:clamp(320px,47vh,560px);position:relative;background:radial-gradient(circle,#23455c,#091524);display:grid;place-items:center}iframe,#space{border:0;width:100%;height:100%;position:absolute;inset:0;background:#081624}iframe{background:transparent}a,button,select,input{font:inherit;color:inherit;accent-color:#75ebd6}a{color:#95f5de}button,select,.link,input[type=number]{background:#182f42;border:1px solid #385267;padding:8px 13px;border-radius:10px;text-decoration:none;cursor:pointer}button:hover,.link:hover{border-color:#75ebd6}button.on,#go{background:#87f0d7;color:#072e2c;font-weight:bold}#value{font:bold clamp(38px,4vw,62px)/1.3 monospace;color:#8ef4de}#kind{color:#ffcb83}#info,#view{margin:10px 0;color:#ccdae4}#view{border-left:3px solid #ffbd71;padding-left:13px}#slider{width:100%;margin:16px 0 0;cursor:pointer}#number{width:116px}nav{justify-content:flex-start;gap:7px;margin:12px 0}nav button{font-size:13px;text-align:left;flex:1 0 120px}nav span{display:block;font:12px monospace;opacity:.8}.facts{display:grid;grid-template-columns:1fr 1fr;margin:15px 0;gap:10px}.facts b{display:block;font-size:21px}.facts div{background:#0b1824;padding:12px;border-radius:12px}#strip{margin-top:16px}details{margin-top:14px;color:#bacfdd}summary{cursor:pointer;font-size:15px}details p{margin:10px 0}#status{padding:9px 16px;background:#0b1926;font-size:13px;color:#b8cbd7}#mini{width:100%;display:block}footer{color:#91a8ba;padding:14px 0;font-size:13px}[hidden]{display:none!important}@media(max-width:850px){main{display:block}section{margin-top:12px}body{padding:14px}.pad,section{padding:14px}#screen{height:360px}.row{gap:7px}button,.link{font-size:13px}header{gap:5px}}
+</style></head>
+<body>
+<header><div><small><a href="../index.html">← Science-Lab · 二十四节气</a>　 /　 BEIJING</small><h1>从天安门到太空</h1></div><div><strong>北京 · 天安门城楼</strong><br><small>39.90733° N　116.39108° E</small></div></header>
+<main><article>
+<div class="pad row"><button id="mode">切换地球剖面</button><button id="home">重新对准天安门</button><a target="_blank" rel="noopener" class="link" id="maps">Google 卫星地图 ↗</a></div>
+<div id="screen"><span>正在请求 Google 地图…</span><iframe title="天安门卫星影像" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><svg id="space" style="display:none" viewBox="0 0 640 370"></svg></div>
+<div id="status"></div>
+<div class="pad"><div class="row"><button id="go">▶ 全程升空</button><button id="prev">上一站</button><button id="next">下一站</button><label>高度 <input type="number" step="0.001" min="0" max="800" id="number"> km</label></div>
+<input id="slider" aria-label="飞行高度，非线性刻度" type="range" min="0" max="10000" value="0">
+<div class="row"><small>地面</small><small>非线性刻度 · 低空精细调节</small><small>800 km</small></div></div></article>
+<section><div class="row"><small id="idx"></small><strong id="layer"></strong></div><div id="value"></div>
+<div id="kind"></div><h2 id="title"></h2><p id="info"></p><p id="view"></p>
+<div class="facts"><div><small>理论画幅宽度</small><b id="width"></b></div><div><small>到地平线的地表弧长</small><b id="arc"></b></div></div>
+<div class="row"><label for="fov">水平视场角</label><select id="fov"><option>40</option><option selected>60</option><option>90</option></select></div>
+<svg id="mini" viewBox="0 0 340 94"></svg><small>竖直俯视 · 球形地球模型 · 无云、无遮挡</small>
+</section></main>
+<section id="strip"><div class="row"><h2>升空路线</h2><small>选择一个高度，看看谁在这里飞</small></div><nav id="list"></nav><small>各站是教学示例。飞行高度会重叠，拖动时显示最近的示例站。天安门仅作地理参照，不代表可在当地飞行。</small></section>
+<details><summary>地图不显示？查看地图设置与计算方法</summary>
+<p>在线影像默认尝试 Google 地图兼容嵌入链接，网络或服务限制可能导致空白。可点上方 Google 卫星地图，或切换离线地球剖面。地图可手动移动，点击重新对准可恢复。卫星底图是多时期影像拼接，无法显示实时天气和飞行器。</p>
+<p>可选用官方 Maps Embed API。仅输入已限制来源网站和 API 的浏览器密钥，需在授权网站使用。密钥只在本页内存中使用并随地图请求发给 Google。</p>
+<input id="key" type="password" autocomplete="off" placeholder="Maps Embed API key"><button id="use">应用地图设置</button>
+<p>取地球半径 R = 6371 km，高度 h 从当地地面起算，忽略海拔与地形。视场半角 α，理论地表全宽为 2R × [asin((1+h/R)sin α) − α]，地平线弧长为 R × acos(R/(R+h))，角度用弧度。剖面垂直距离经放大。地面站的俯视宽度退化为零。</p>
+<p>按中心纬度的 Web Mercator 比例与容器宽度取最近整数缩放级别，最高 20 级。地图覆盖范围仅近似理论画幅，低空清晰度受原始影像限制。高空使用平面地图也会引入投影误差。大气分层使用约数。</p>
+<p>参考资料　<a href="https://esdpubs.nasa.gov/aircraft/ER-2_-_AFRC">NASA 高空飞机</a>　<a href="https://science.nasa.gov/svs/landsat-spots-the-iss/">NASA 空间站与 Landsat</a>　<a href="https://www.esa.int/cs/articles/about-us/directorates/space-transportation/types-of-orbits">ESA 轨道类型</a>　<a href="https://developers.google.com/maps/documentation/embed/embedding-map">Google 地图</a></p></details>
+<footer>ALTITUDE LAB　 /　01　·　航空航天科普演示　·　仅用于理解高度与尺度</footer>
+<script>
+const stations=[
+[0,'天安门城楼','地面起点','站在地面，俯视相机没有拍摄距离。地图先显示城楼周边，作为这次旅程的起点。','先找到长安街，再辨认它南面的天安门广场。'],
+[.05,'小型无人机','近地观察','多旋翼依靠旋翼推动空气，可以在一个地点上方悬停。50 米是视角示例。','理论画幅只有几十米，可能连城楼的完整屋顶都装不下。'],
+[.12,'航拍无人机','低空俯拍','高度从 50 米增至 120 米，固定镜头下画幅宽度约变为 2.4 倍。','留意屋顶和道路的比例。地图达到缩放上限后，试着观察右侧数值。'],
+[.5,'直升机','低空飞行','旋翼既能提供升力，也能改变推力方向。直升机可悬停，也能向前飞。','几百米的视野内，可以辨认广场北端与道路的布局。'],
+[1.5,'轻型固定翼飞机','通用航空','机翼需要相对气流来产生升力。轻型飞机常在较低高度执行训练和观测任务。','寻找故宫的长方形轮廓和护城河。'],
+[3,'热气球','浮力飞行','加热内部空气会降低它的密度。气球随风漂移，无法像直升机那样精确悬停。','中轴线上的建筑群逐渐连成一条线。'],
+[6,'涡桨支线飞机','中空航线','涡轮发动机驱动螺旋桨，适合许多中短程航线。','试着沿旧城轮廓寻找二环路。'],
+[11,'喷气式客机','巡航示例','许多客机在约 9–12 公里巡航。空气稀薄有助于减小阻力，客舱需要增压。','街道逐渐变成网格。客机舷窗通常斜看，和这里的垂直俯视不同。'],
+[15,'高空战斗机','高空能力示例','部分战斗机能飞到这个高度。飞机的升限描述性能边界，不能当作日常巡航高度。','同样一座建筑，在画面里的占比只有低空时的一小部分。'],
+[20,'ER-2 科研飞机','平流层观测','NASA 的 ER-2 用长翼在稀薄空气中飞行，搭载传感器观测大气和地表。','对照 11 公里站，看看能多容纳几条环路。'],
+[33,'高空气球','科学探测','大型科学气球可升至三十多公里。外部气压降低，气球中的气体会膨胀。','如果没有云层遮挡，北京主城区已能整体入画。'],
+[50,'探空火箭','穿越平流层顶','探空火箭沿弹道短暂穿越高层大气，测量温度、密度等参数。','观察北京西部山地和东部平原的分界。'],
+[85,'再入飞船','穿越中间层附近','返回舱高速进入大气时，前方气体被强烈压缩并升温，防热系统保护舱体。','此处展示下方地理范围，真实再入并非静止俯视。'],
+[100,'亚轨道飞行器','卡门线','国际航空运动联合会采用 100 公里作为太空边界。这里仍有极稀薄的大气。','跨过这条线不等于入轨。要绕地球持续飞行，还需要足够的横向速度。'],
+[200,'载人飞船','低轨飞行示例','飞船可先进入较低轨道，再通过变轨接近空间站。这个高度仍有大气阻力。','尝试在东南方向找天津和渤海湾。'],
+[400,'国际空间站','近地轨道','国际空间站约在 400 公里高度绕地飞行。宇航员和飞船一起自由下落，所以呈现失重。','北京已变成区域地图上的一个中心点。空间站不会固定在天安门上空。'],
+[550,'低轨通信卫星','卫星星座','部分通信卫星运行在这一高度附近，多颗卫星接力覆盖地面区域。','试着辨认太行山、燕山和华北平原。'],
+[705,'Landsat 观测卫星','对地观测','Landsat 8 等卫星在约 705 公里高度观测地球。传感器决定真实的幅宽和分辨率。','试着改变视场角。卫星飞得一样高，镜头不同，看到的范围也不同。'],
+[800,'太阳同步轨道卫星','本次旅程终点','许多太阳同步卫星在约 600–800 公里运行，可在相近地方太阳时经过同一地区。','对比地平线距离与画幅宽度。普通镜头并不能同时拍下完整地球。']]
+const $=id=>document.getElementById(id),set=(id,v)=>$(id).textContent=v,frame=document.querySelector('iframe'),center='39.90733,116.39108',R=6371
+const unit=h=>h<1?Math.round(h*1000)+' m':+h.toFixed(3)+' km'
+const position=h=>Math.log1p(h*20)/Math.log(16001)
+let h=0,key='',timer=null,delay,zoom,old='',offline=false,at
+$('list').innerHTML=stations.map(([v,t],i)=>'<button data-i="'+i+'"><span>'+unit(v)+'</span>'+t+'</button>').join('')
+function loadMap(force=false){
+ clearTimeout(delay)
+ if(offline)return
+ let url=key?'https://www.google.com/maps/embed/v1/view?key='+encodeURIComponent(key)+'&center='+center+'&zoom='+zoom+'&maptype=satellite&language=zh-CN':'https://maps.google.com/maps?hl=zh-CN&q='+center+'&z='+zoom+'&t=k&output=embed'
+ if(force||url!==old){frame.src=url;old=url}
+}
+function draw(){
+ const alpha=+$('fov').value*Math.PI/360,W=h?2*R*(Math.asin((1+h/R)*Math.sin(alpha))-alpha):0,D=R*Math.acos(R/(R+h))
+ const raw=Math.log2(156543.03393*Math.cos(39.90733*Math.PI/180)*$('screen').clientWidth/Math.max(1,W*1000))
+ zoom=Math.max(1,Math.min(20,Math.round(raw)))
+ $('maps').href='https://www.google.com/maps/@?api=1&map_action=map&center='+center+'&zoom='+zoom+'&basemap=satellite'
+ set('status',offline?'地球剖面示意 · 高度放大显示':'Google 卫星影像 · 目标缩放 '+zoom+(raw>20?' · 已达设定放大上限':' · 范围近似')+' ｜ 空白时请用上方链接或剖面')
+ clearTimeout(delay);if(!timer)delay=setTimeout(loadMap,280)
+ at=stations.reduce((best,s,j)=>Math.abs(s[0]-h)<Math.abs(stations[best][0]-h)?j:best,0)
+ let [v,t,c,info,view]=stations[at]
+ Array.from($('list').children).forEach((b,j)=>b.classList.toggle('on',j===at))
+ $('slider').value=Math.round(position(h)*10000);$('number').value=h
+ set('idx','站点 '+String(at+1).padStart(2,'0')+' / '+stations.length);set('value',unit(h))
+ set('layer',h===0?'地面':h<12?'对流层附近':h<50?'平流层附近':h<85?'中间层附近':h<600?'热层附近':'热层至外逸层附近')
+ set('kind',c+' · 示例 '+unit(v));set('title',t);set('info',info);set('view',view);set('width',unit(W));set('arc',unit(D))
+ let y=220-position(h)*182,b=180*Math.tan(alpha),m=(230-y)*Math.tan(alpha)
+ $('space').innerHTML='<defs><linearGradient id="ocean" x2="0" y2="1"><stop stop-color="#2984ac"/><stop offset="1" stop-color="#0d2948"/></linearGradient></defs><rect width="640" height="370" fill="#081624"/><circle cx="320" cy="790" r="575" fill="#56cfff22"/><circle cx="320" cy="790" r="560" fill="url(#ocean)" stroke="#77ddff" stroke-width="4"/><path d="M320 '+y+' L'+(320-m)+' 247 Q320 213 '+(320+m)+' 247Z" fill="#82f7d937" stroke="#7eead9"/><path d="M320 '+y+'V230" stroke="white" stroke-dasharray="4 5"/><circle cx="320" cy="'+y+'" r="7" fill="#7eead9"/><circle cx="320" cy="230" r="5" fill="#ffcb83"/><g fill="white" font-size="17"><text x="340" y="'+y+'">'+unit(h)+'</text><text x="320" y="278" text-anchor="middle">北京 · 天安门</text><text x="320" y="320" text-anchor="middle">画幅宽约 '+unit(W)+'</text></g>'
+ $('mini').innerHTML='<path d="M10 69H330" stroke="#648495"/><path d="M170 8 L'+(170-b/3)+' 69H'+(170+b/3)+'Z" fill="#7eead923" stroke="#7eead9"/><circle cx="170" cy="8" r="4" fill="white"/><text x="170" y="88" fill="#7eead9" text-anchor="middle" font-size="12">'+unit(W)+'</text>'
+}
+function pause(){clearInterval(timer);timer=null;set('go','▶ 全程升空')}
+function jump(v){pause();h=+Math.max(0,Math.min(800,v)).toFixed(3);draw()}
+$('list').onclick=e=>{let b=e.target.closest('button');if(b)jump(stations[+b.dataset.i][0])}
+$('slider').oninput=e=>jump(Math.expm1(e.target.value/10000*Math.log(16001))/20)
+$('number').onchange=e=>jump(+e.target.value)
+$('prev').onclick=()=>jump(stations.filter(s=>s[0]<h).at(-1)?.[0]??0)
+$('next').onclick=()=>jump(stations.find(s=>s[0]>h)?.[0]??800)
+$('go').onclick=()=>{
+ if(timer){pause();draw();return}
+ jump(0);loadMap();let j=0;set('go','Ⅱ 暂停')
+ timer=setInterval(()=>{h=stations[++j][0];draw();loadMap();if(j===stations.length-1)pause()},6000)
+}
+$('fov').onchange=()=>{draw();loadMap()}
+function mode(v){offline=v;frame.hidden=v;$('space').style.display=v?'block':'none';set('mode',v?'返回卫星地图':'切换地球剖面');draw();loadMap()}
+$('mode').onclick=()=>mode(!offline)
+$('home').onclick=()=>{old='';mode(false)}
+$('use').onclick=()=>{key=$('key').value.trim();$('key').value='';mode(false)}
+window.onresize=()=>{draw();if(timer)loadMap()}
+draw();loadMap()
+</script></body></html>
