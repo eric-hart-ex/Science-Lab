@@ -12,7 +12,7 @@
  @media(max-width:600px){:host{bottom:8px;right:8px}#main{font-size:12px;padding:5px 9px}}
  </style><div id="panel" hidden><div class="row"><strong>背景音乐 · 循环</strong><button id="close" aria-label="收起">×</button></div><small id="name">正在加载</small>
  <div class="row"><button id="toggle">播放</button><button id="choose">选择音乐</button></div>
- <input id="file" type="file" accept="audio/*,.mp3,.wav,.ogg,.m4a" hidden>
+ <button id="default" style="margin:10px 0">恢复默认曲目</button><input id="file" type="file" accept="audio/*,.mp3,.wav,.ogg,.m4a" hidden>
  <div class="row"><span>音量</span><output id="vol"></output></div><input id="volume" type="range" min="0" max="100" aria-label="背景音乐音量">
  <small id="note">本地音乐仅保存在当前浏览器。</small></div>
  <button id="main" aria-expanded="false" aria-label="背景音乐设置">♫ 音乐</button>`
@@ -56,16 +56,16 @@
  function source(file,resume){
  player.pause()
  if(url)URL.revokeObjectURL(url)
- url=URL.createObjectURL(file)
- el('name').textContent=file.name||'Science-Lab 配乐'
- player.src=url;ready=true
+ url=file?URL.createObjectURL(file):''
+ el('name').textContent=file?.name||'借漫天的雪 · DJEva版 — 张太保'
+ player.src=url||new URL('background.mp3',base).href;ready=true
  player.onloadedmetadata=()=>{if(resume&&player.duration>0)player.currentTime=Number(read('time','0'))%player.duration}
  display();play()
  }
  el('file').onchange=()=>{
  const file=el('file').files[0];if(!file)return
  ticket++;enabled=true;save('on','1');save('time',0);source(file,false)
- dbFile(file).then(()=>el('note').textContent='已保存在此浏览器，切换专题可续播。').catch(()=>el('note').textContent='浏览器未允许保存，本次仅在当前页播放。')
+ save('track','local');dbFile(file).then(()=>el('note').textContent='已保存在此浏览器，切换专题可续播。').catch(()=>el('note').textContent='浏览器未允许保存，本次仅在当前页播放。')
  el('file').value=''
  }
  el('choose').onclick=()=>el('file').click()
@@ -84,15 +84,14 @@
  window.addEventListener('pagehide',()=>{remember();player.pause()})
  window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
  document.addEventListener('fullscreenchange',()=>{const f=document.fullscreenElement;if(f&&!f.contains(host))f.append(host);else if(!f)document.body.append(host)})
+ el('default').onclick=()=>{
+ ticket++;enabled=true;save('on','1');save('track','default');save('time',0)
+ el('note').textContent='已恢复网站默认曲目。';source(null,false)
+ }
  async function init(){
  const token=ticket
- let file=await dbFile().catch(()=>null)
- if(!file){
- try{const response=await fetch(new URL('background.mp3',base));if(response.ok&&response.headers.get('content-type')?.startsWith('audio/'))file=await response.blob()}catch{}
- }
- if(token!==ticket)return
- if(file)source(file,true)
- else{el('name').textContent='选择一首本地音乐，之后默认自动播放。';display()}
+ const file=read('track','default')==='local'?await dbFile().catch(()=>null):null
+ if(token===ticket)source(file,true)
  }
  init()
 })()
