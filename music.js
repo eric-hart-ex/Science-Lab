@@ -10,9 +10,9 @@
  button:hover,label:hover{border-color:#86f1d6}#panel{position:absolute;bottom:48px;right:0;width:min(265px,80vw);background:#0b1c31fa;border:1px solid #365772;padding:15px;border-radius:15px;box-shadow:0 12px 35px #02091177}
  .row{display:flex;align-items:center;justify-content:space-between;gap:8px}input{width:100%;margin:12px 0;accent-color:#74e9cf}small{display:block;color:#a9bfd5;overflow-wrap:anywhere;margin:8px 0}#main{box-shadow:0 4px 15px #04122677}#close{padding:1px 9px}#toggle{background:#75e5ce;color:#092031}
  @media(max-width:600px){:host{bottom:8px;right:8px}#main{font-size:12px;padding:5px 9px}}
- </style><div id="panel" hidden><div class="row"><strong>背景音乐 · 循环</strong><button id="close" aria-label="收起">×</button></div><small id="name">正在加载</small>
+ </style><div id="panel" hidden><div class="row"><strong>背景音乐 · 顺序循环</strong><button id="close" aria-label="收起">×</button></div><small id="name">正在加载</small>
  <div class="row"><button id="toggle">播放</button><button id="choose">选择音乐</button></div>
- <button id="default" style="margin:10px 0">恢复默认曲目</button><input id="file" type="file" accept="audio/*,.mp3,.wav,.ogg,.m4a" hidden>
+ <div class="row" style="margin:10px 0"><button id="default">从首曲播放</button><button id="next">下一首</button></div><input id="file" type="file" accept="audio/*,.mp3,.wav,.ogg,.m4a" hidden>
  <div class="row"><span>音量</span><output id="vol"></output></div><input id="volume" type="range" min="0" max="100" aria-label="背景音乐音量">
  <small id="note">本地音乐仅保存在当前浏览器。</small></div>
  <button id="main" aria-expanded="false" aria-label="背景音乐设置">♫ 音乐</button>`
@@ -20,7 +20,11 @@
  function read(k,d){try{return localStorage.getItem(key+k)??d}catch{return d}}
  function save(k,v){try{localStorage.setItem(key+k,v)}catch{}}
  let enabled=read('on','1')==='1',waiting=false,ready=false,url='',ticket=0,stamp=0
- player.loop=true
+ const songs=[['first.m4a','一生何求 — 温兆伦'],['background.mp3','借漫天的雪 · DJEva版 — 张太保']]
+ let index=0,local=false
+ function position(){try{const p=JSON.parse(sessionStorage.getItem(key+'queue2'));if(p&&[0,1].includes(p.index)&&Number.isFinite(p.time))return p}catch{}return {index:0,time:0}}
+ function persist(t){try{sessionStorage.setItem(key+'queue2',JSON.stringify({index,time:t}))}catch{}}
+ player.loop=false
  function display(){
  el('main').textContent=!ready?'♫ 选音乐':waiting?'♫ 点按播放':player.paused?'♫ 已暂停':'♫ 播放中'
  el('toggle').textContent=player.paused?'播放':'暂停'
@@ -42,7 +46,7 @@
  }
  })
  }
- function remember(){if(ready&&Number.isFinite(player.currentTime))save('time',player.currentTime)}
+ function remember(){if(ready&&Number.isFinite(player.currentTime))local?save('time',player.currentTime):persist(player.currentTime)}
  async function play(){
  if(!enabled||!ready)return
  waiting=false
@@ -57,9 +61,12 @@
  player.pause()
  if(url)URL.revokeObjectURL(url)
  url=file?URL.createObjectURL(file):''
- el('name').textContent=file?.name||'借漫天的雪 · DJEva版 — 张太保'
- player.src=url||new URL('background.mp3',base).href;ready=true
- player.onloadedmetadata=()=>{if(resume&&player.duration>0)player.currentTime=Number(read('time','0'))%player.duration}
+ local=!!file;player.loop=local
+ const offset=resume?(local?Number(read('time','0')):position().time):0
+ if(!local)persist(offset)
+ el('name').textContent=file?.name||((index+1)+' / 2　'+songs[index][1])
+ player.src=url||new URL(songs[index][0],base).href;ready=true
+ player.onloadedmetadata=()=>{if(resume&&player.duration>0)player.currentTime=offset%player.duration}
  display();play()
  }
  el('file').onchange=()=>{
@@ -84,11 +91,16 @@
  window.addEventListener('pagehide',()=>{remember();player.pause()})
  window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
  document.addEventListener('fullscreenchange',()=>{const f=document.fullscreenElement;if(f&&!f.contains(host))f.append(host);else if(!f)document.body.append(host)})
- el('default').onclick=()=>{
- ticket++;enabled=true;save('on','1');save('track','default');save('time',0)
- el('note').textContent='已恢复网站默认曲目。';source(null,false)
+ function switchSong(n){
+ ticket++;index=n;enabled=true;save('on','1');save('track','default')
+ el('note').textContent='两首顺序循环，切换专题继续播放。';source(null,false)
  }
+ el('default').onclick=()=>switchSong(0)
+ el('next').onclick=()=>switchSong(local?0:1-index)
+ player.onended=()=>{if(!local&&enabled)switchSong(1-index)}
  async function init(){
+ index=position().index
+ 
  const token=ticket
  const file=read('track','default')==='local'?await dbFile().catch(()=>null):null
  if(token===ticket)source(file,true)
