@@ -143,4 +143,4 @@ $('yr').oninput=()=>{stopYears();showYear(+$('yr').value)};$('finish').onclick=(
 let prev=0
 function loop(now){let delta=Math.min(.08,(now-prev)/1000);prev=now;if(!W||document.body.classList.contains("cal")){requestAnimationFrame(loop);return}if(playing)day=mod(day+delta*+$('speed').value,365);if(rot)phase=(phase+delta*95)%720;let a=solar(day);info(a);render(a);drawMoon(a);put("orbitChoice",e===.3?"真实偏心率":"椭圆演示");requestAnimationFrame(loop)}
 layout();if(location.hash==="#calendar")showLesson(true);window.addEventListener("hashchange",()=>showLesson(location.hash==="#calendar"));requestAnimationFrame(loop)
-</script></html>
+</script><script defer src="music.js"></script></html>

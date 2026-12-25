@@ -174,4 +174,4 @@ canvas.onpointerdown=e=>{drag=[e.clientX,+$('angle').value];canvas.setPointerCap
 canvas.onpointermove=e=>{if(drag){$('angle').value=((drag[1]+(drag[0]-e.clientX)*.45+900)%360)-180;redraw()}}
 canvas.onlostpointercapture=()=>drag=null
 $('fov').onchange=draw;window.onresize=redraw;draw()
-</script></body></html>
+</script><script src="../music.js" defer></script></body></html>
